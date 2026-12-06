@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>WebWars — Play</title>
+<title>WebWars — 게임 시작</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0a0e1a;color:#e0e0e0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
@@ -47,69 +47,69 @@ select:disabled{opacity:.5;cursor:not-allowed}
 <body>
 
 <div class="logo">WEBWARS</div>
-<div class="subtitle">Hedgewars in your browser — no download required</div>
+<div class="subtitle">설치 없이 브라우저에서 즐기는 헤지워즈</div>
 
 <div class="cards">
   <a class="card" href="index.html">
     <div class="icon">⚡</div>
-    <h3>Quick Play</h3>
-    <p>Jump straight in. Random map, two teams, hotseat.</p>
+    <h3>빠른 게임</h3>
+    <p>무작위 맵에서 두 팀이 번갈아 플레이합니다.</p>
   </a>
   <div class="card" id="custom-card" onclick="showCustom()">
     <div class="icon">🎮</div>
-    <h3>Custom Game</h3>
-    <p>Pick your scheme, weapons, and game style before playing.</p>
+    <h3>사용자 설정 게임</h3>
+    <p>게임 규칙, 무기, 플레이 방식을 설정합니다.</p>
   </div>
   <a class="card" href="lobby.html">
     <div class="icon">🌐</div>
-    <h3>Multiplayer</h3>
-    <p>Play online against others. Create or join a room.</p>
+    <h3>멀티플레이</h3>
+    <p>온라인 대전방을 만들거나 참여합니다.</p>
   </a>
   <div class="card" id="missions-card" onclick="showMissions()">
     <div class="icon">🏆</div>
-    <h3>Single Player</h3>
-    <p>Training, challenges, scenarios, and campaigns.</p>
+    <h3>싱글 플레이</h3>
+    <p>훈련, 도전 과제, 시나리오 및 캠페인입니다.</p>
   </div>
 </div>
 
 <div id="missions-panel" style="display:none;background:#111627;border:1px solid #1e2744;border-radius:12px;padding:28px 32px;margin-top:24px;max-width:560px;width:calc(100% - 40px)">
-  <h3 id="missions-title">Single Player</h3>
+  <h3 id="missions-title">싱글 플레이</h3>
   <div style="display:flex;gap:8px;margin:12px 0 16px">
-    <button class="btn btn-secondary tab-btn active-tab" onclick="showTab('training')">Training</button>
-    <button class="btn btn-secondary tab-btn" onclick="showTab('challenge')">Challenges</button>
-    <button class="btn btn-secondary tab-btn" onclick="showTab('scenario')">Scenarios</button>
-    <button class="btn btn-secondary tab-btn" onclick="showTab('campaign')">Campaigns</button>
+    <button class="btn btn-secondary tab-btn active-tab" data-tab="training" onclick="showTab('training')">훈련</button>
+    <button class="btn btn-secondary tab-btn" data-tab="challenge" onclick="showTab('challenge')">도전 과제</button>
+    <button class="btn btn-secondary tab-btn" data-tab="scenario" onclick="showTab('scenario')">시나리오</button>
+    <button class="btn btn-secondary tab-btn" data-tab="campaign" onclick="showTab('campaign')">캠페인</button>
   </div>
   <div id="mission-list" style="max-height:300px;overflow-y:auto"></div>
   <div class="btn-row">
-    <button class="btn btn-secondary" onclick="hideMissions()">Back</button>
+    <button class="btn btn-secondary" onclick="hideMissions()">뒤로</button>
   </div>
 </div>
 
 <div id="custom-panel">
-  <h3>Custom Game Setup</h3>
+  <h3>사용자 설정 게임</h3>
 
   <div class="cfg-row">
-    <label>Map</label>
+    <label>맵</label>
     <div class="cfg-right">
       <select id="cfg-map" onchange="onMapChange()">
-        <option value="random">Random</option>
-        <option value="maze">Maze</option>
-        <option value="perlin">Perlin</option>
-        <option value="forts">Forts</option>
+        <option value="random">무작위</option>
+        <option value="maze">미로</option>
+        <option value="perlin">자연 지형</option>
+        <option value="forts">요새</option>
       </select>
-      <div class="cfg-desc" id="desc-map">Randomly generated terrain.</div>
+      <div class="cfg-desc" id="desc-map">무작위로 생성된 지형입니다.</div>
     </div>
   </div>
   <div class="cfg-row">
-    <label>Theme</label>
+    <label>테마</label>
     <div class="cfg-right">
       <select id="cfg-theme" onchange="onThemeChange()"></select>
       <div class="cfg-desc" id="desc-theme"></div>
     </div>
   </div>
   <div class="cfg-row">
-    <label>Style</label>
+    <label>게임 방식</label>
     <div class="cfg-right">
       <select id="cfg-style" onchange="onStyleChange()"></select>
       <div class="cfg-desc" id="desc-style"></div>
@@ -117,14 +117,14 @@ select:disabled{opacity:.5;cursor:not-allowed}
     </div>
   </div>
   <div class="cfg-row">
-    <label>Scheme</label>
+    <label>게임 규칙</label>
     <div class="cfg-right">
       <select id="cfg-scheme" onchange="onSchemeChange()"></select>
       <div class="cfg-desc" id="desc-scheme"></div>
     </div>
   </div>
   <div class="cfg-row">
-    <label>Weapons</label>
+    <label>무기 설정</label>
     <div class="cfg-right">
       <select id="cfg-weapons" onchange="onWeaponsChange()"></select>
       <div class="cfg-desc" id="desc-weapons"></div>
@@ -132,9 +132,9 @@ select:disabled{opacity:.5;cursor:not-allowed}
   </div>
 
   <div class="btn-row">
-    <button class="btn btn-primary" onclick="launchCustom()">▶ Start Game</button>
-    <button class="btn btn-secondary" onclick="hideCustom()">Cancel</button>
-    <button class="btn btn-secondary" onclick="toggleTeamEditor()" id="btn-teams">✏️ Teams</button>
+    <button class="btn btn-primary" onclick="launchCustom()">▶ 게임 시작</button>
+    <button class="btn btn-secondary" onclick="hideCustom()">취소</button>
+    <button class="btn btn-secondary" onclick="toggleTeamEditor()" id="btn-teams">✏️ 팀 설정</button>
   </div>
   <div id="team-editor" style="display:none;margin-top:16px;border-top:1px solid #1e2744;padding-top:16px">
     <div style="display:flex;gap:20px;flex-wrap:wrap">
@@ -145,7 +145,7 @@ select:disabled{opacity:.5;cursor:not-allowed}
 </div>
 
 <div class="footer">
-  Built on <a href="https://hedgewars.org" target="_blank">Hedgewars</a> (GPL v2) ·
+  기반 엔진: <a href="https://hedgewars.org" target="_blank">Hedgewars</a> (GPL v2) ·
   <a href="https://github.com/apmlabs/webwars" target="_blank">GitHub</a>
 </div>
 
@@ -178,7 +178,7 @@ select:disabled{opacity:.5;cursor:not-allowed}
 })();
 
 function onMapChange(){
-  var descs={random:'Randomly generated terrain.',maze:'Maze-like tunnels and corridors.',perlin:'Smooth, organic terrain using Perlin noise.',forts:'Two forts facing each other across a gap.'};
+  var descs={random:'무작위로 생성된 지형입니다.',maze:'미로 형태의 터널과 통로입니다.',perlin:'펄린 노이즈로 생성한 부드러운 자연 지형입니다.',forts:'간격을 두고 마주 보는 두 요새입니다.'};
   document.getElementById('desc-map').textContent=descs[document.getElementById('cfg-map').value]||'';
 }function onThemeChange(){
   var t=GameConfig.findTheme(document.getElementById('cfg-theme').value);
@@ -204,16 +204,16 @@ function onStyleChange(){
     if(style.lock.scheme && style.lock.scheme!==true){
       selScheme.value=style.lock.scheme;
       selScheme.disabled=true;
-      msgs.push('Scheme locked to '+style.lock.scheme);
+      msgs.push('고정 게임 규칙: '+style.lock.scheme);
     } else { selScheme.disabled=false; }
 
     if(style.lock.weapons===true){
       selWeapons.disabled=true;
-      msgs.push('Weapons controlled by script');
+      msgs.push('스크립트에 의해 무기가 결정됩니다.');
     } else if(style.lock.weapons){
       selWeapons.value=style.lock.weapons;
       selWeapons.disabled=true;
-      msgs.push('Weapons locked to '+style.lock.weapons);
+      msgs.push('고정 무기 설정: '+style.lock.weapons);
     } else { selWeapons.disabled=false; }
   } else {
     selScheme.disabled=false;
@@ -274,7 +274,7 @@ function hideMissions(){
 }
 function showTab(tab){
   _currentTab=tab;_currentCampaign=null;
-  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active-tab');if(b.textContent.toLowerCase().indexOf(tab)===0)b.classList.add('active-tab');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active-tab');if(b.dataset.tab===tab)b.classList.add('active-tab');});
   var list=document.getElementById('mission-list');
   list.innerHTML='';
   if(tab==='campaign'){
@@ -283,7 +283,7 @@ function showTab(tab){
       d.style.cssText='padding:10px 12px;border:1px solid #1e2744;border-radius:8px;margin-bottom:8px;cursor:pointer;transition:border-color .15s';
       d.onmouseenter=function(){d.style.borderColor='#4fc3f7'};
       d.onmouseleave=function(){d.style.borderColor='#1e2744'};
-      d.innerHTML='<div style="font-size:14px;font-weight:600">'+c.title+'</div><div style="font-size:11px;color:#5a6480;margin-top:2px">'+c.missions.length+' missions</div>';
+      d.innerHTML='<div style="font-size:14px;font-weight:600">'+c.title+'</div><div style="font-size:11px;color:#5a6480;margin-top:2px">'+c.missions.length+'개 임무</div>';
       d.onclick=function(){showCampaignMissions(c)};
       list.appendChild(d);
     });
@@ -335,15 +335,15 @@ function buildTeamEditor(){
   var colors=['#ff4c4c','#4c9aff'];
   for(var t=0;t<2;t++){
     var col=document.getElementById('team-'+t+'-col');
-    col.innerHTML='<h4 style="color:'+colors[t]+'">Team '+(t+1)+'</h4>';
-    var ni=document.createElement('input');ni.placeholder='Team name';ni.value=teams[t].name;ni.dataset.team=t;ni.dataset.field='name';ni.oninput=onTeamInput;
+    col.innerHTML='<h4 style="color:'+colors[t]+'">팀 '+(t+1)+'</h4>';
+    var ni=document.createElement('input');ni.placeholder='팀 이름';ni.value=teams[t].name;ni.dataset.team=t;ni.dataset.field='name';ni.oninput=onTeamInput;
     col.appendChild(ni);
     var sel=document.createElement('select');sel.style.cssText='background:#0a0e1a;color:#e0e0e0;border:1px solid #2a3352;border-radius:4px;padding:4px 8px;font-size:12px;width:100%;margin-bottom:8px';
     sel.dataset.team=t;sel.onchange=function(){var tm=loadTeams();tm[this.dataset.team].hat=this.value;saveTeams(tm)};
     HATS.forEach(function(h){var o=document.createElement('option');o.value=h;o.textContent=h;if(h===teams[t].hat)o.selected=true;sel.appendChild(o)});
     col.appendChild(sel);
     for(var i=0;i<4;i++){
-      var hi=document.createElement('input');hi.placeholder='Hedgehog '+(i+1);hi.value=teams[t].hogs[i]||'';hi.dataset.team=t;hi.dataset.hog=i;hi.oninput=onTeamInput;
+      var hi=document.createElement('input');hi.placeholder='고슴도치 '+(i+1);hi.value=teams[t].hogs[i]||'';hi.dataset.team=t;hi.dataset.hog=i;hi.oninput=onTeamInput;
       col.appendChild(hi);
     }
   }
