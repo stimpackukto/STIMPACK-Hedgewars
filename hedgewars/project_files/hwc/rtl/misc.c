@@ -1,3 +1,7 @@
+#ifdef __EMSCRIPTEN__
+#include <GLES2/gl2.h>
+#endif
+
 #include "misc.h"
 #include <stdio.h>
 #include <stdarg.h>

@@ -23,7 +23,8 @@ int         __attribute__((overloadable))   fpcrtl_abs(int x);
 int64_t     __attribute__((overloadable))   fpcrtl_abs(int64_t x);
 
 /* emscripten cannot find math.h through our cmake */
-#ifdef EMSCRIPTEN
+#if defined(EMSCRIPTEN) || defined(__EMSCRIPTEN__)
+double pow(double, double);
 double      exp(double);
 double      log(double);
 double      sin(double);

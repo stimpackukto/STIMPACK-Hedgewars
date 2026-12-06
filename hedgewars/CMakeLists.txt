@@ -325,7 +325,11 @@ else(ANDROID)
         #add_subdirectory(share)
     endif()
 
-    add_subdirectory(bin)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/bin/CMakeLists.txt")
+        add_subdirectory(bin)
+    elseif(NOT BUILD_ENGINE_JS)
+        message(FATAL_ERROR "Missing bin directory")
+    endif()
     add_subdirectory(tools)
 endif(ANDROID)
 

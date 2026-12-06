@@ -1,3 +1,7 @@
+#ifdef __EMSCRIPTEN__
+#include <math.h>
+#endif
+
 #include "pmath.h"
 #include <stdlib.h>
 #include <math.h>

@@ -1,3 +1,7 @@
+#ifdef __EMSCRIPTEN__
+#include <math.h>
+#endif
+
 #include "system.h"
 #include <string.h>
 #include <stdio.h>
