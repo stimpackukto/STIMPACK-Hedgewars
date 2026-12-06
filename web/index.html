@@ -261,10 +261,10 @@ window._webwars_roundFinished=function(){
     var themeName=p.get('theme')||'Random';
     var mapType=p.get('map')||'random';
     var parts=[];
-    if(styleName!=='Normal') parts.push(styleName);
-    if(schemeName!=='Default') parts.push(schemeName);
-    if(weaponsName!=='Default'&&weaponsName!==schemeName) parts.push(weaponsName+' 무기');
-    if(themeName!=='Random') parts.push(themeName);
+    if(styleName!=='Normal') parts.push(GameConfig.displayName(styleName));
+    if(schemeName!=='Default') parts.push(GameConfig.displayName(schemeName));
+    if(weaponsName!=='Default'&&weaponsName!==schemeName) parts.push(GameConfig.displayName(weaponsName)+' 무기');
+    if(themeName!=='Random') parts.push(GameConfig.displayName(themeName));
     var label=document.getElementById('mode-label');
     if(label) label.textContent=parts.length?parts.join(' · '):'빠른 게임';
     window._webwars_hotseatConfig = function() {
