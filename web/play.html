@@ -158,16 +158,16 @@ select:disabled{opacity:.5;cursor:not-allowed}
   var selWeapons=document.getElementById('cfg-weapons');
 
   GameConfig.THEMES.forEach(function(t){
-    var o=document.createElement('option'); o.value=t.name; o.textContent=t.name; selTheme.appendChild(o);
+    var o=document.createElement('option'); o.value=t.name; o.textContent=GameConfig.displayName(t.name); selTheme.appendChild(o);
   });
   GameConfig.STYLES.forEach(function(s){
-    var o=document.createElement('option'); o.value=s.name; o.textContent=s.name; selStyle.appendChild(o);
+    var o=document.createElement('option'); o.value=s.name; o.textContent=GameConfig.displayName(s.name); selStyle.appendChild(o);
   });
   GameConfig.SCHEMES.forEach(function(s){
-    var o=document.createElement('option'); o.value=s.name; o.textContent=s.name; selScheme.appendChild(o);
+    var o=document.createElement('option'); o.value=s.name; o.textContent=GameConfig.displayName(s.name); selScheme.appendChild(o);
   });
   GameConfig.WEAPONS.forEach(function(w){
-    var o=document.createElement('option'); o.value=w.name; o.textContent=w.name; selWeapons.appendChild(o);
+    var o=document.createElement('option'); o.value=w.name; o.textContent=GameConfig.displayName(w.name); selWeapons.appendChild(o);
   });
 
   // Show initial descriptions
@@ -204,7 +204,7 @@ function onStyleChange(){
     if(style.lock.scheme && style.lock.scheme!==true){
       selScheme.value=style.lock.scheme;
       selScheme.disabled=true;
-      msgs.push('고정 게임 규칙: '+style.lock.scheme);
+      msgs.push('고정 게임 규칙: '+GameConfig.displayName(style.lock.scheme));
     } else { selScheme.disabled=false; }
 
     if(style.lock.weapons===true){
@@ -213,7 +213,7 @@ function onStyleChange(){
     } else if(style.lock.weapons){
       selWeapons.value=style.lock.weapons;
       selWeapons.disabled=true;
-      msgs.push('고정 무기 설정: '+style.lock.weapons);
+      msgs.push('고정 무기 설정: '+GameConfig.displayName(style.lock.weapons));
     } else { selWeapons.disabled=false; }
   } else {
     selScheme.disabled=false;
