@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>WebWars — Lobby</title>
+<title>WebWars — 대기실</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0a0e1a;color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
@@ -100,28 +100,28 @@ main{flex:1;display:flex;overflow:hidden}
 <div id="login-overlay">
   <div id="login-box">
     <h2>⚔️ WebWars</h2>
-    <p style="color:#8892b0;font-size:13px;margin-bottom:16px">Enter a nickname to join</p>
-    <input id="nick-input" type="text" placeholder="Nickname" maxlength="40" autofocus>
+    <p style="color:#8892b0;font-size:13px;margin-bottom:16px">참여할 닉네임을 입력하세요</p>
+    <input id="nick-input" type="text" placeholder="닉네임" maxlength="40" autofocus>
     <br>
-    <button class="btn btn-primary" onclick="doLogin()" style="width:100%">Join Server</button>
+    <button class="btn btn-primary" onclick="doLogin()" style="width:100%">서버 접속</button>
   </div>
 </div>
 
 <!-- Game overlay (hidden, shown when engine loads) -->
 <div id="game-overlay">
   <div class="game-topbar">
-    <span id="game-status">Loading engine...</span>
-    <button onclick="exitGame()">✕ Exit</button>
+    <span id="game-status">게임 엔진 불러오는 중...</span>
+    <button onclick="exitGame()">✕ 종료</button>
   </div>
   <canvas id="canvas" class="emscripten" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
 </div>
 
 <header>
   <span class="logo">WEBWARS</span>
-  <span id="conn-status">Disconnected</span>
+  <span id="conn-status">연결 끊김</span>
   <span class="spacer"></span>
   <span id="nick-display"></span>
-  <button class="btn btn-sm" onclick="playLocal()">⚡ Quick Play</button>
+  <button class="btn btn-sm" onclick="playLocal()">⚡ 빠른 게임</button>
   <a class="btn btn-sm" href="https://github.com/apmlabs/webwars" target="_blank">⭐ GitHub</a>
 </header>
 
@@ -129,9 +129,9 @@ main{flex:1;display:flex;overflow:hidden}
   <!-- Rooms list -->
   <div id="rooms-panel" class="panel">
     <div class="panel-header">
-      Rooms
+      대전방
       <span class="spacer"></span>
-      <button class="btn btn-sm btn-primary" onclick="createRoom()">+ New</button>
+      <button class="btn btn-sm btn-primary" onclick="createRoom()">+ 방 만들기</button>
     </div>
     <div class="panel-body" id="rooms-list"></div>
   </div>
@@ -141,13 +141,13 @@ main{flex:1;display:flex;overflow:hidden}
     <!-- Lobby welcome (shown when not in a room) -->
     <div id="lobby-view">
       <h1>WebWars</h1>
-      <p>Hedgewars in your browser. Create or join a room to play multiplayer, or hit Quick Play for a local hotseat game.</p>
+      <p>브라우저에서 즐기는 헤지워즈입니다. 대전방을 만들거나 참여하여 멀티플레이를 즐기세요. 빠른 게임에서는 한 기기로 번갈아 플레이할 수 있습니다.</p>
       <div style="text-align:left;background:#111628;border:1px solid #1e2744;border-radius:8px;padding:16px 20px;max-width:440px;margin-top:8px;font-size:13px;line-height:1.7">
-        <div style="font-weight:600;margin-bottom:6px;color:#4fc3f7">How to Play</div>
+        <div style="font-weight:600;margin-bottom:6px;color:#4fc3f7">게임 방법</div>
         <div style="color:#8892b0">
-          <b style="color:#e0e0e0">Multiplayer:</b> Create a room → other player joins → both add a team → chief starts the game<br>
-          <b style="color:#e0e0e0">Quick Play:</b> Two teams on one keyboard, taking turns<br>
-          <b style="color:#e0e0e0">In-game:</b> Right-click to pick a weapon, Space to fire, Arrow keys to move
+          <b style="color:#e0e0e0">멀티플레이:</b> 대전방 생성 → 상대방 참여 → 각자 팀 추가 → 방장이 게임 시작<br>
+          <b style="color:#e0e0e0">빠른 게임:</b> 두 팀이 한 키보드로 번갈아 플레이<br>
+          <b style="color:#e0e0e0">게임 조작:</b> 우클릭: 무기 선택, 스페이스: 발사, 방향키: 이동
         </div>
       </div>
     </div>
@@ -155,31 +155,31 @@ main{flex:1;display:flex;overflow:hidden}
     <!-- Room view (shown when in a room) -->
     <div id="room-view">
       <div id="room-header">
-        <button class="btn btn-sm btn-danger" onclick="leaveRoom()">← Leave</button>
+        <button class="btn btn-sm btn-danger" onclick="leaveRoom()">← 나가기</button>
         <h2 id="room-name-display"></h2>
         <span class="spacer"></span>
-        <button class="btn btn-sm" id="btn-ready" onclick="toggleReady()">Ready</button>
-        <button class="btn btn-sm btn-success" id="btn-start" onclick="startGame()" style="display:none">Start Game</button>
+        <button class="btn btn-sm" id="btn-ready" onclick="toggleReady()">준비</button>
+        <button class="btn btn-sm btn-success" id="btn-start" onclick="startGame()" style="display:none">게임 시작</button>
       </div>
       <div id="room-config">
         <div class="config-section">
-          <h3>Map</h3>
-          <div class="config-row"><label>Type</label><select id="cfg-mapgen" onchange="sendCfg()"><option value="0">Random</option><option value="1">Maze</option><option value="2">Drawn</option><option value="3">Perlin</option></select></div>
-          <div class="config-row"><label>Theme</label><select id="cfg-theme" onchange="sendCfg()"></select></div>
-          <div class="config-row"><label>Template</label><select id="cfg-template" onchange="sendCfg()"><option value="0">Small</option><option value="1">Medium</option><option value="2">Large</option><option value="3">Cavern</option><option value="4">Wacky</option></select></div>
+          <h3>맵</h3>
+          <div class="config-row"><label>종류</label><select id="cfg-mapgen" onchange="sendCfg()"><option value="0">무작위</option><option value="1">미로</option><option value="2">직접 그린 맵</option><option value="3">자연 지형</option></select></div>
+          <div class="config-row"><label>테마</label><select id="cfg-theme" onchange="sendCfg()"></select></div>
+          <div class="config-row"><label>지형 유형</label><select id="cfg-template" onchange="sendCfg()"><option value="0">작음</option><option value="1">중간</option><option value="2">큼</option><option value="3">동굴</option><option value="4">특이 지형</option></select></div>
         </div>
         <div class="config-section">
-          <h3>Game Settings</h3>
-          <div class="config-row"><label>Scheme</label><select id="cfg-scheme" onchange="onSchemeChange()"></select></div>
-          <div class="config-row"><label>Weapons</label><select id="cfg-weapons" onchange="onWeaponsChange()"></select></div>
-          <div class="config-row"><label>Style</label><select id="cfg-style" onchange="onStyleChange()"></select></div>
+          <h3>게임 설정</h3>
+          <div class="config-row"><label>게임 규칙</label><select id="cfg-scheme" onchange="onSchemeChange()"></select></div>
+          <div class="config-row"><label>무기 설정</label><select id="cfg-weapons" onchange="onWeaponsChange()"></select></div>
+          <div class="config-row"><label>게임 방식</label><select id="cfg-style" onchange="onStyleChange()"></select></div>
         </div>
         <div class="config-section">
-          <h3>Players</h3>
+          <h3>플레이어</h3>
           <div id="players-list"></div>
-          <h3 style="margin-top:12px">Teams</h3>
+          <h3 style="margin-top:12px">팀</h3>
           <div id="teams-list"></div>
-          <button class="btn btn-sm" onclick="addTeam()" style="margin-top:8px">+ Add Team</button>
+          <button class="btn btn-sm" onclick="addTeam()" style="margin-top:8px">+ 팀 추가</button>
         </div>
       </div>
     </div>
@@ -187,11 +187,11 @@ main{flex:1;display:flex;overflow:hidden}
 
   <!-- Chat -->
   <div id="chat-panel" class="panel">
-    <div class="panel-header">Chat</div>
+    <div class="panel-header">채팅</div>
     <div id="chat-messages"></div>
     <div id="chat-input">
-      <input id="chat-text" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()">
-      <button onclick="sendChat()">Send</button>
+      <input id="chat-text" placeholder="메시지를 입력하세요..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">전송</button>
     </div>
   </div>
 </main>
@@ -250,11 +250,11 @@ function connect() {
   var proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
   var wsUrl = location.port === '8081' ? 'ws://' + host + ':8080' : proto + '//' + host + '/ws';
   ws = new WebSocket(wsUrl);
-  setStatus('Connecting...', '');
+  setStatus('연결 중...', '');
 
-  ws.onopen = function() { setStatus('Connected', 'ok'); };
-  ws.onclose = function() { setStatus('Disconnected', 'err'); clearInterval(roomPoll); setTimeout(connect, 3000); };
-  ws.onerror = function() { setStatus('Error', 'err'); };
+  ws.onopen = function() { setStatus('연결됨', 'ok'); };
+  ws.onclose = function() { setStatus('연결 끊김', 'err'); clearInterval(roomPoll); setTimeout(connect, 3000); };
+  ws.onerror = function() { setStatus('오류', 'err'); };
   ws.onmessage = function(e) { handleMsg(JSON.parse(e.data)); };
   // Poll room list every 3s when in lobby
   roomPoll = setInterval(function() { if (!inRoom && ws.readyState === 1) send(['LIST']); }, 3000);
@@ -284,7 +284,7 @@ function handleMsg(msg) {
   var cmd = msg[0];
 
   if (cmd === 'CONNECTED') { send(['NICK', myNick]); send(['PROTO', '60']); return; }
-  if (cmd === 'LOBBY:JOINED') { addChat(null, msg.slice(1).join(', ') + ' joined the lobby'); if (!inRoom) send(['LIST']); return; }
+  if (cmd === 'LOBBY:JOINED') { addChat(null, msg.slice(1).join(', ') + ' 님이 대기실에 입장했습니다'); if (!inRoom) send(['LIST']); return; }
   if (cmd === 'ROOMS') { parseRooms(msg.slice(1)); return; }
   if (cmd === 'ROOM' && (msg[1] === 'ADD' || msg[1] === 'DEL' || msg[1] === 'UPD')) { send(['LIST']); return; }
 
@@ -292,13 +292,13 @@ function handleMsg(msg) {
     msg.slice(1).forEach(function(n) {
       if (!players.find(function(p){return p.nick===n})) players.push({nick:n, ready:false, inGame:false});
     });
-    renderPlayers(); addChat(null, msg.slice(1).join(', ') + ' joined'); return;
+    renderPlayers(); addChat(null, msg.slice(1).join(', ') + ' 님이 입장했습니다'); return;
   }
   if (cmd === 'LEFT') {
     var who = msg[1];
     players = players.filter(function(p){return p.nick!==who});
     teams = teams.filter(function(t){return t.owner!==who});
-    renderPlayers(); renderTeams(); addChat(null, who + ' left'); return;
+    renderPlayers(); renderTeams(); addChat(null, who + ' 님이 나갔습니다'); return;
   }
 
   if (cmd === 'CLIENT_FLAGS' || cmd === 'CF') {
@@ -325,17 +325,17 @@ function handleMsg(msg) {
       teams.push(window._webwars_pendingTeam);
       window._webwars_pendingTeam = null;
     }
-    renderTeams(); addChat(null, 'Team "' + tname + '" added'); return;
+    renderTeams(); addChat(null, '팀 "' + tname + '" 추가 완료'); return;
   }
   if (cmd === 'ADD_TEAM') {
     // From other player: ADD_TEAM, name, grave, fort, voicepack, flag, owner, diff, hog1name, hog1hat...
     var t = {name:msg[1], grave:msg[2], fort:msg[3], voicepack:msg[4], flag:msg[5], owner:msg[6], diff:msg[7], color:'0', hogs:[], hhnum:4};
     for (var i=8; i+1<msg.length; i+=2) t.hogs.push({name:msg[i], hat:msg[i+1]});
-    teams.push(t); renderTeams(); addChat(null, t.owner + ' added team "' + t.name + '"'); return;
+    teams.push(t); renderTeams(); addChat(null, t.owner + ' 님이 팀 "' + t.name + '"을 추가했습니다'); return;
   }
   if (cmd === 'REMOVE_TEAM') {
     teams = teams.filter(function(t){return t.name!==msg[1]});
-    renderTeams(); addChat(null, 'Team "' + msg[1] + '" removed'); return;
+    renderTeams(); addChat(null, '팀 "' + msg[1] + '" 삭제 완료'); return;
   }
   if (cmd === 'TEAM_COLOR') {
     var tc = teams.find(function(t){return t.name===msg[1]});
@@ -359,32 +359,32 @@ function handleMsg(msg) {
       roomCfg['MAZE_SIZE'] = [v[3] || '0'];
       roomCfg['SEED'] = [v[4] || String(Date.now())];
       roomCfg['TEMPLATE'] = [v[5] || '0'];
-      addChat(null, 'Map config received (seed=' + (v[4]||'?') + ')');
+      addChat(null, '맵 설정 수신 (시드=' + (v[4]||'?') + ')');
     } else {
       roomCfg[msg[1]] = msg.slice(2);
       applyCfgToUI(msg[1], msg.slice(2));
-      addChat(null, 'Config: ' + msg[1] + ' = ' + msg.slice(2).join(' '));
+      addChat(null, '설정: ' + msg[1] + ' = ' + msg.slice(2).join(' '));
     }
     return;
   }
 
   // Game start
-  if (cmd === 'RUN_GAME') { addChat(null, 'Game starting!'); launchEngine(); return; }
-  if (cmd === 'ROUND_FINISHED') { addChat(null, 'Round finished'); return; }
+  if (cmd === 'RUN_GAME') { addChat(null, '게임을 시작합니다!'); launchEngine(); return; }
+  if (cmd === 'ROUND_FINISHED') { addChat(null, '라운드 종료'); return; }
   if (cmd === 'EM') { handleEngineMsg(msg[1]); return; }
 
   if (cmd === 'PING') { send(['PONG']); return; }
-  if (cmd === 'BYE') { addChat(null, 'Disconnected: ' + (msg[1]||'')); return; }
+  if (cmd === 'BYE') { addChat(null, '연결 끊김: ' + (msg[1]||'')); return; }
   if (cmd === 'WARNING') { addChat(null, '⚠️ ' + msg[1]); return; }
   if (cmd === 'ERROR') { addChat(null, '❌ ' + msg[1]); return; }
-  if (cmd === 'ASKPASSWORD') { addChat(null, '🔒 This nick is registered. Password auth not supported in web client.'); return; }
-  if (cmd === 'KICKED') { addChat(null, '🚫 You were kicked from the room'); leaveRoom(); return; }
+  if (cmd === 'ASKPASSWORD') { addChat(null, '🔒 등록된 닉네임입니다. 웹에서는 비밀번호 인증을 지원하지 않습니다.'); return; }
+  if (cmd === 'KICKED') { addChat(null, '🚫 대전방에서 강제 퇴장되었습니다'); leaveRoom(); return; }
   if (cmd === 'ROOM' && msg[1] === 'DEL' || cmd === 'ROOMABANDONED') {
-    if (inRoom) { addChat(null, '🚪 Room was closed'); leaveRoom(); }
+    if (inRoom) { addChat(null, '🚪 대전방이 닫혔습니다'); leaveRoom(); }
     return;
   }
-  if (cmd === 'JOINING') { addChat(null, 'Joining room...'); return; }
-  if (cmd === 'TEAMCHAT') { addChat('[team] ' + msg[1], msg[2]); return; }
+  if (cmd === 'JOINING') { addChat(null, '대전방 입장 중...'); return; }
+  if (cmd === 'TEAMCHAT') { addChat('[팀] ' + msg[1], msg[2]); return; }
   if (cmd === 'NICK' || cmd === 'PROTO' || cmd === 'SERVER_MESSAGE' || cmd === 'NOTICE') return;
   console.log('Unhandled:', msg);
 }
@@ -412,20 +412,20 @@ function parseRooms(data) {
 function renderRooms() {
   var el = document.getElementById('rooms-list');
   if (rooms.length === 0) {
-    el.innerHTML = '<div style="padding:16px;text-align:center;color:#8892b0;font-size:13px">No rooms. Create one!</div>';
+    el.innerHTML = '<div style="padding:16px;text-align:center;color:#8892b0;font-size:13px">대전방이 없습니다. 새 방을 만들어 보세요!</div>';
     return;
   }
   el.innerHTML = rooms.map(function(r) {
     return '<div class="room-item" onclick="joinRoom(\'' + esc(r.name) + '\')">' +
       '<div class="room-name">' + esc(r.name) + '</div>' +
-      '<div class="room-info">' + r.players + ' players · ' + esc(r.owner) + ' · ' + esc(r.map) + '</div>' +
+      '<div class="room-info">' + r.players + '명 · ' + esc(r.owner) + ' · ' + esc(r.map) + '</div>' +
       '</div>';
   }).join('');
 }
 
 // ── Room actions ──
 function createRoom() {
-  var name = prompt('Room name:');
+  var name = prompt('대전방 이름:');
   if (!name) return;
   send(['CREATE_ROOM', name]);
   enterRoom(name);
@@ -576,7 +576,7 @@ function renderTeams() {
     var mine = t.owner === myNick;
     return '<div class="player-item" style="border-left:3px solid '+c+';padding-left:8px">' +
       '<span style="color:'+c+'">' + esc(t.name) + '</span>' +
-      '<span style="color:#8892b0;font-size:11px;margin-left:8px">' + t.hhnum + ' hogs · ' + esc(t.owner) + '</span>' +
+      '<span style="color:#8892b0;font-size:11px;margin-left:8px">' + t.hhnum + '마리 · ' + esc(t.owner) + '</span>' +
       (mine ? ' <button class="btn btn-sm btn-danger" onclick="removeTeam(\''+esc(t.name)+'\')">✕</button>' : '') +
       '</div>';
   }).join('');
@@ -636,9 +636,9 @@ function startEngine(mpConfig) {
     failIfMajorPerformanceCaveat:false, powerPreference:'high-performance',
     premultipliedAlpha:true, preserveDrawingBuffer:false, stencil:false
   });
-  if (!gl) { alert('WebGL2 not available'); return; }
+  if (!gl) { alert('WebGL2를 사용할 수 없습니다'); return; }
 
-  document.getElementById('game-status').textContent = 'Downloading engine...';
+  document.getElementById('game-status').textContent = '게임 엔진 다운로드 중...';
 
   // Set up Module for Emscripten — pre.js will find this
   window.Module = {
@@ -654,17 +654,17 @@ function startEngine(mpConfig) {
     },
     setStatus: function(text) {
       var el = document.getElementById('game-status');
-      if (!text) { el.textContent = 'Running'; return; }
+      if (!text) { el.textContent = '실행 중'; return; }
       var m = text.match(/\((\d+)\/(\d+)\)/);
-      if (m) el.textContent = 'Downloading... ' + (parseInt(m[1])/1048576|0) + ' / ' + (parseInt(m[2])/1048576|0) + ' MB';
+      if (m) el.textContent = '다운로드 중... ' + (parseInt(m[1])/1048576|0) + ' / ' + (parseInt(m[2])/1048576|0) + ' MB';
       else el.textContent = text;
     },
     locateFile: function(path) { return path; },
-    onAbort: function(what) { console.error('[Engine] ABORT:', what); document.getElementById('game-status').textContent = 'Engine crashed: ' + what; },
+    onAbort: function(what) { console.error('[Engine] ABORT:', what); document.getElementById('game-status').textContent = '게임 엔진 오류: ' + what; },
     totalDependencies: 0,
     monitorRunDependencies: function(left) {
       this.totalDependencies = Math.max(this.totalDependencies, left);
-      this.setStatus(left ? 'Loading... ('+(this.totalDependencies-left)+'/'+this.totalDependencies+')' : 'Ready');
+      this.setStatus(left ? '불러오는 중... ('+(this.totalDependencies-left)+'/'+this.totalDependencies+')' : '준비 완료');
     }
   };
 
