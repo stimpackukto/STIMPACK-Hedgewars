@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WebWars — Hedgewars in Your Browser</title>
+<title>WebWars — 브라우저에서 즐기는 헤지워즈</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0a0e1a;color:#e0e0e0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;overflow:hidden;height:100vh;width:100vw}
@@ -58,23 +58,23 @@ kbd{display:inline-block;background:#141830;border:1px solid #232a48;border-radi
     <span class="logo">WEBWARS</span>
     <span class="sep"></span>
     <span class="spinner" id="spinner"></span>
-    <span id="status-text">Downloading...</span>
+    <span id="status-text">다운로드 중...</span>
     <progress id="progress" hidden max="100" value="0"></progress>
-    <span class="hint-text">Right-click to pick a weapon · Space to fire · Arrow keys to move</span>
+    <span class="hint-text">우클릭: 무기 선택 · 스페이스: 발사 · 방향키: 이동</span>
     <span class="spacer"></span>
     <span id="mode-label" class="hint-text" style="color:#4fc3f7"></span>
-    <a class="bar-btn" href="play.html">☰ Menu</a>
-    <a class="bar-btn" href="lobby.html">🌐 Multiplayer</a>
+    <a class="bar-btn" href="play.html">☰ 메뉴</a>
+    <a class="bar-btn" href="lobby.html">🌐 멀티플레이</a>
     <a class="bar-btn" href="https://github.com/apmlabs/webwars" target="_blank">⭐ GitHub</a>
-    <button class="bar-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-    <button class="bar-btn accent" onclick="toggleControls()">Controls</button>
+    <button class="bar-btn" onclick="toggleFullscreen()">⛶ 전체화면</button>
+    <button class="bar-btn accent" onclick="toggleControls()">조작법</button>
   </div>
   <div id="canvas-wrap">
     <canvas id="canvas" class="emscripten" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
     <div id="click-prompt">
       <div class="icon">🎯</div>
-      <div class="label">Click to Play</div>
-      <div class="sub">Right-click to open weapon menu · Esc to release mouse</div>
+      <div class="label">클릭하여 게임 시작</div>
+      <div class="sub">우클릭: 무기 메뉴 · Esc: 마우스 해제</div>
     </div>
   </div>
 </div>
@@ -83,49 +83,49 @@ kbd{display:inline-block;background:#141830;border:1px solid #232a48;border-radi
 <div id="controls-overlay">
   <span class="close-x" onclick="toggleControls()">&times;</span>
   <div id="controls-inner">
-    <h2><span>Controls</span></h2>
+    <h2><span>조작법</span></h2>
     <div class="ctrl-section">
-      <h3>Movement</h3>
+      <h3>이동</h3>
       <div class="ctrl-grid">
-        <div class="ctrl-row"><kbd>←</kbd><kbd>→</kbd> <span class="ctrl-desc">Walk</span></div>
-        <div class="ctrl-row"><kbd>↑</kbd><kbd>↓</kbd> <span class="ctrl-desc">Aim up / down</span></div>
-        <div class="ctrl-row"><kbd>Enter</kbd> <span class="ctrl-desc">Long jump (forward)</span></div>
-        <div class="ctrl-row"><kbd>Backspace</kbd> <span class="ctrl-desc">High jump (vertical)</span></div>
+        <div class="ctrl-row"><kbd>←</kbd><kbd>→</kbd> <span class="ctrl-desc">좌우 이동</span></div>
+        <div class="ctrl-row"><kbd>↑</kbd><kbd>↓</kbd> <span class="ctrl-desc">위아래 조준</span></div>
+        <div class="ctrl-row"><kbd>Enter</kbd> <span class="ctrl-desc">멀리 뛰기 (앞으로)</span></div>
+        <div class="ctrl-row"><kbd>Backspace</kbd> <span class="ctrl-desc">높이 뛰기 (수직)</span></div>
       </div>
     </div>
     <div class="ctrl-section">
-      <h3>Combat</h3>
+      <h3>전투</h3>
       <div class="ctrl-grid">
-        <div class="ctrl-row"><kbd>Right Click</kbd> <span class="ctrl-desc">Weapon menu</span></div>
-        <div class="ctrl-row"><kbd>F1</kbd>–<kbd>F10</kbd> <span class="ctrl-desc">Weapon slot 1–10</span></div>
-        <div class="ctrl-row"><kbd>Space</kbd> <span class="ctrl-desc">Charge &amp; fire (hold)</span></div>
-        <div class="ctrl-row"><kbd>Left Click</kbd> <span class="ctrl-desc">Set target / fire</span></div>
-        <div class="ctrl-row"><kbd>1</kbd>–<kbd>5</kbd> <span class="ctrl-desc">Grenade timer</span></div>
-        <div class="ctrl-row"><kbd>L Shift</kbd> <span class="ctrl-desc">Precise aim (hold)</span></div>
-        <div class="ctrl-row"><kbd>Tab</kbd> <span class="ctrl-desc">Switch hedgehog</span></div>
-        <div class="ctrl-row"><kbd>N</kbd> <span class="ctrl-desc">Timer up</span></div>
+        <div class="ctrl-row"><kbd>우클릭</kbd> <span class="ctrl-desc">무기 메뉴</span></div>
+        <div class="ctrl-row"><kbd>F1</kbd>–<kbd>F10</kbd> <span class="ctrl-desc">무기 슬롯 1~10</span></div>
+        <div class="ctrl-row"><kbd>Space</kbd> <span class="ctrl-desc">충전 및 발사 (길게 누르기)</span></div>
+        <div class="ctrl-row"><kbd>좌클릭</kbd> <span class="ctrl-desc">목표 지정 / 발사</span></div>
+        <div class="ctrl-row"><kbd>1</kbd>–<kbd>5</kbd> <span class="ctrl-desc">수류탄 타이머</span></div>
+        <div class="ctrl-row"><kbd>L Shift</kbd> <span class="ctrl-desc">정밀 조준 (길게 누르기)</span></div>
+        <div class="ctrl-row"><kbd>Tab</kbd> <span class="ctrl-desc">고슴도치 교체</span></div>
+        <div class="ctrl-row"><kbd>N</kbd> <span class="ctrl-desc">타이머 증가</span></div>
       </div>
     </div>
     <div class="ctrl-section">
-      <h3>Camera</h3>
+      <h3>카메라</h3>
       <div class="ctrl-grid">
-        <div class="ctrl-row"><kbd>Mouse</kbd> <span class="ctrl-desc">Move crosshair</span></div>
-        <div class="ctrl-row"><kbd>Scroll</kbd> <span class="ctrl-desc">Zoom in / out</span></div>
-        <div class="ctrl-row"><kbd>Middle Click</kbd> <span class="ctrl-desc">Reset zoom</span></div>
-        <div class="ctrl-row"><kbd>H</kbd> <span class="ctrl-desc">Find hedgehog</span></div>
+        <div class="ctrl-row"><kbd>마우스</kbd> <span class="ctrl-desc">조준점 이동</span></div>
+        <div class="ctrl-row"><kbd>스크롤</kbd> <span class="ctrl-desc">확대 / 축소</span></div>
+        <div class="ctrl-row"><kbd>휠 클릭</kbd> <span class="ctrl-desc">확대 초기화</span></div>
+        <div class="ctrl-row"><kbd>H</kbd> <span class="ctrl-desc">고슴도치 찾기</span></div>
       </div>
     </div>
     <div class="ctrl-section">
-      <h3>Other</h3>
+      <h3>기타</h3>
       <div class="ctrl-grid">
-        <div class="ctrl-row"><kbd>P</kbd> <span class="ctrl-desc">Pause</span></div>
-        <div class="ctrl-row"><kbd>F</kbd> <span class="ctrl-desc">Fast-forward (hold)</span></div>
-        <div class="ctrl-row"><kbd>T</kbd> <span class="ctrl-desc">Chat</span></div>
-        <div class="ctrl-row"><kbd>0</kbd><kbd>9</kbd><kbd>8</kbd> <span class="ctrl-desc">Vol up / down / mute</span></div>
-        <div class="ctrl-row"><kbd>Esc</kbd> <span class="ctrl-desc">Quit / release mouse</span></div>
+        <div class="ctrl-row"><kbd>P</kbd> <span class="ctrl-desc">일시정지</span></div>
+        <div class="ctrl-row"><kbd>F</kbd> <span class="ctrl-desc">빨리 감기 (길게 누르기)</span></div>
+        <div class="ctrl-row"><kbd>T</kbd> <span class="ctrl-desc">채팅</span></div>
+        <div class="ctrl-row"><kbd>0</kbd><kbd>9</kbd><kbd>8</kbd> <span class="ctrl-desc">음량 증가 / 감소 / 음소거</span></div>
+        <div class="ctrl-row"><kbd>Esc</kbd> <span class="ctrl-desc">종료 / 마우스 해제</span></div>
       </div>
     </div>
-    <p class="hint">Click × or press Esc to close</p>
+    <p class="hint">× 또는 Esc를 눌러 닫기</p>
   </div>
 </div>
 
@@ -172,23 +172,23 @@ var Module={
   canvas:hwCanvas,
   preinitializedWebGLContext:hwGL,
   setStatus:function(text){
-    if(!text){spinnerEl.style.display='none';progressEl.hidden=true;statusEl.textContent='Ready';return}
+    if(!text){spinnerEl.style.display='none';progressEl.hidden=true;statusEl.textContent='준비 완료';return}
     var m=text.match(/\((\d+)\/(\d+)\)/);
     if(m){
       var loaded=parseInt(m[1]),total=parseInt(m[2]);
       progressEl.value=loaded;progressEl.max=total;progressEl.hidden=false;
-      statusEl.textContent='Downloading... '+(loaded/1048576|0)+' / '+(total/1048576|0)+' MB';
+      statusEl.textContent='다운로드 중... '+(loaded/1048576|0)+' / '+(total/1048576|0)+' MB';
     } else {progressEl.hidden=true;statusEl.textContent=text}
   },
   totalDependencies:0,
   monitorRunDependencies:function(left){
     this.totalDependencies=Math.max(this.totalDependencies,left);
-    this.setStatus(left?'Loading... ('+(this.totalDependencies-left)+'/'+this.totalDependencies+')':'Ready');
+    this.setStatus(left?'불러오는 중... ('+(this.totalDependencies-left)+'/'+this.totalDependencies+')':'준비 완료');
   },
   postRun:[function(){document.getElementById('canvas').style.visibility='visible';document.getElementById('click-prompt').style.display='flex'}]
 };
-Module.setStatus('Downloading...');
-window.onerror=function(){Module.setStatus('Error — see console');spinnerEl.style.display='none'};
+Module.setStatus('다운로드 중...');
+window.onerror=function(){Module.setStatus('오류 — 콘솔을 확인하세요');spinnerEl.style.display='none'};
 
 // PhysFS visibility probe — runs after engine has initialized PhysFS
 window._physfsProbeRan = false;
@@ -220,11 +220,11 @@ window._webwars_roundFinished=function(){
   var p=document.getElementById('click-prompt');
   var label=p.querySelector('.label');
   var sub=p.querySelector('.sub');
-  label.textContent='Game Over';
+  label.textContent='게임 종료';
   // Build stats display
   var html='';
   if(_lastStats&&_lastStats.length){
-    var statNames={r:'Rounds',D:'Damage dealt',k:'Kills',K:'Killed',H:'Health crate',T:'Turn skipped',P:'Poison damage',s:'Self damage',B:'Best shot',S:'Clan health'};
+    var statNames={r:'라운드',D:'입힌 피해',k:'처치',K:'사망',H:'회복 상자',T:'턴 건너뛰기',P:'독 피해',s:'자해 피해',B:'최고의 공격',S:'진영 체력'};
     _lastStats.forEach(function(s){
       if(s.type==='k'||s.type==='D'||s.type==='r'||s.type==='B'||s.type==='K')
         html+='<div style="font-size:12px;color:#8892b0;margin:2px 0">'+(statNames[s.type]||s.type)+': '+s.data+'</div>';
@@ -232,7 +232,7 @@ window._webwars_roundFinished=function(){
   }
   sub.innerHTML=html||'';
   var btn=document.createElement('div');
-  btn.textContent='Return to Menu';
+  btn.textContent='메뉴로 돌아가기';
   btn.style.cssText='margin-top:16px;padding:8px 20px;background:linear-gradient(135deg,#4fc3f7,#66bb6a);color:#0a0e1a;border-radius:6px;cursor:pointer;font-weight:600;font-size:13px';
   btn.onclick=function(){location.href='play.html'};
   sub.appendChild(btn);
@@ -263,10 +263,10 @@ window._webwars_roundFinished=function(){
     var parts=[];
     if(styleName!=='Normal') parts.push(styleName);
     if(schemeName!=='Default') parts.push(schemeName);
-    if(weaponsName!=='Default'&&weaponsName!==schemeName) parts.push(weaponsName+' weapons');
+    if(weaponsName!=='Default'&&weaponsName!==schemeName) parts.push(weaponsName+' 무기');
     if(themeName!=='Random') parts.push(themeName);
     var label=document.getElementById('mode-label');
-    if(label) label.textContent=parts.length?parts.join(' · '):'Quick Play';
+    if(label) label.textContent=parts.length?parts.join(' · '):'빠른 게임';
     window._webwars_hotseatConfig = function() {
       return {
         scheme: GameConfig.findScheme(schemeName),
