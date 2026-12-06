@@ -222,22 +222,22 @@ var roomPoll = null;
     'Olympics','Sheep','Snow','Stage','Underwater'];
   sel = document.getElementById('cfg-theme');
   allThemes.forEach(function(t) {
-    var o = document.createElement('option'); o.value = t; o.textContent = t; sel.appendChild(o);
+    var o = document.createElement('option'); o.value = t; o.textContent = GameConfig.displayName(t); sel.appendChild(o);
   });
   // Schemes
   sel = document.getElementById('cfg-scheme');
   GameConfig.SCHEMES.forEach(function(s) {
-    var o = document.createElement('option'); o.value = s.name; o.textContent = s.name; sel.appendChild(o);
+    var o = document.createElement('option'); o.value = s.name; o.textContent = GameConfig.displayName(s.name); sel.appendChild(o);
   });
   // Weapons
   sel = document.getElementById('cfg-weapons');
   GameConfig.WEAPONS.forEach(function(w) {
-    var o = document.createElement('option'); o.value = w.name; o.textContent = w.name; sel.appendChild(o);
+    var o = document.createElement('option'); o.value = w.name; o.textContent = GameConfig.displayName(w.name); sel.appendChild(o);
   });
   // Styles
   sel = document.getElementById('cfg-style');
   GameConfig.STYLES.forEach(function(s) {
-    var o = document.createElement('option'); o.value = s.name; o.textContent = s.name; sel.appendChild(o);
+    var o = document.createElement('option'); o.value = s.name; o.textContent = GameConfig.displayName(s.name); sel.appendChild(o);
   });
   document.getElementById('nick-input').addEventListener('keydown', function(e) {
     if (e.key === 'Enter') doLogin();
