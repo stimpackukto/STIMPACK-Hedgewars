@@ -96,6 +96,18 @@ EM_JS(void, hw_notify_engine_exit, (), {
     if (window._webwars_roundFinished) window._webwars_roundFinished();
 });
 
+// Browser mouse coordinates are absolute; the engine's camera uses relative
+// motion, while its ammo menu and target selection need screen coordinates.
+static void web_mouse_position(int x, int y) {
+    double scale = 1.0;
+    if (!bShowAmmoMenu && isCursorVisible && cScaleFactor > 0)
+        scale = 2.0 / cScaleFactor;
+    CursorPoint.X = (LongInt)((x - cScreenWidth / 2.0) * scale);
+    CursorPoint.Y = (LongInt)(cScreenHeight / 2.0 +
+                             (cScreenHeight / 2.0 - y) * scale);
+    ucursor_resetPositionDelta();
+}
+
 static void mainloop_frame(void) {
     TSDL_Event event;
     boolean wheelEvent = false;
@@ -111,6 +123,12 @@ static void mainloop_frame(void) {
         hw_notify_engine_exit();
         return;
     }
+
+    // The browser must never capture or hide the system mouse pointer.
+    if (SDL_GetRelativeMouseMode())
+        SDL_SetRelativeMouseMode(SDL_FALSE);
+    if (SDL_ShowCursor(SDL_QUERY) == SDL_DISABLE)
+        SDL_ShowCursor(SDL_ENABLE);
 
     SDL_PumpEvents();
     while (SDL_PeepEvents(&event, 1, SDL_GETEVENT, SDL_FIRSTEVENT, SDL_LASTEVENT) > 0) {
@@ -155,15 +173,22 @@ static void mainloop_frame(void) {
             }
             break;
         case SDL_MOUSEMOTION:
-            uinputhandler_ProcessMouseMotion(event.motion.xrel, event.motion.yrel);
+            if (bShowAmmoMenu || isCursorVisible)
+                web_mouse_position(event.motion.x, event.motion.y);
+            else
+                uinputhandler_ProcessMouseMotion(event.motion.xrel, event.motion.yrel);
             break;
         case SDL_MOUSEBUTTONDOWN:
+            if (bShowAmmoMenu || isCursorVisible)
+                web_mouse_position(event.button.x, event.button.y);
             if (GameState == gsConfirm)
                 ucommands_ParseCommand_2(ml_str_quit, true);
             else if (GameState >= gsGame)
                 uinputhandler_ProcessMouseButton(event.button, true);
             break;
         case SDL_MOUSEBUTTONUP:
+            if (bShowAmmoMenu || isCursorVisible)
+                web_mouse_position(event.button.x, event.button.y);
             if (GameState >= gsGame)
                 uinputhandler_ProcessMouseButton(event.button, false);
             break;
