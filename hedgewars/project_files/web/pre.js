@@ -499,7 +499,12 @@ Module.preRun.push(function() {
     console.log('[Assets] Pre-fetching theme: ' + theme);
 
     Module.addRunDependency('theme-assets');
-    HWEngine.fetchThemeAssets(theme).then(function() {
+    var localeBase = window._webwars_assetBase || 'assets';
+    var koreanAssets = ['Locale/ko.txt', 'Locale/ko.lua', 'Fonts/wqy-zenhei.ttc'];
+    var localeLoads = koreanAssets.map(function(path) {
+        return HWEngine._fetchFileIntoFS(localeBase + '/' + path, '/Data/' + path);
+    });
+    Promise.all([HWEngine.fetchThemeAssets(theme)].concat(localeLoads)).then(function() {
         console.log('[Assets] Theme assets ready');
         Module.removeRunDependency('theme-assets');
     }).catch(function(e) {
