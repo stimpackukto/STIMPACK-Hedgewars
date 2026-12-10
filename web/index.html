@@ -11,7 +11,7 @@ body{background:#0a0e1a;color:#e0e0e0;font-family:'Segoe UI',system-ui,-apple-sy
 #game-wrap{position:relative;width:100vw;height:100vh;display:flex;flex-direction:column}
 #top-bar{height:36px;background:linear-gradient(180deg,#161b2e,#0d1120);display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #1e2744;z-index:20;flex-shrink:0}
 #canvas-wrap{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:#000}
-canvas{display:block;background:#000;visibility:hidden;touch-action:none}
+canvas{display:block;background:#000;visibility:hidden;touch-action:none;cursor:default!important}
 
 #top-bar .logo{font-weight:900;font-size:17px;letter-spacing:2px;background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#9b59b6);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite;text-shadow:none}
 @keyframes shine{to{background-position:200% center}}
@@ -74,7 +74,7 @@ kbd{display:inline-block;background:#141830;border:1px solid #232a48;border-radi
     <div id="click-prompt">
       <div class="icon">🎯</div>
       <div class="label">클릭하여 게임 시작</div>
-      <div class="sub">우클릭: 무기 메뉴 · Esc: 마우스 해제</div>
+      <div class="sub">우클릭: 무기 메뉴 · 창 모드 플레이 가능</div>
     </div>
   </div>
 </div>
@@ -122,7 +122,7 @@ kbd{display:inline-block;background:#141830;border:1px solid #232a48;border-radi
         <div class="ctrl-row"><kbd>F</kbd> <span class="ctrl-desc">빨리 감기 (길게 누르기)</span></div>
         <div class="ctrl-row"><kbd>T</kbd> <span class="ctrl-desc">채팅</span></div>
         <div class="ctrl-row"><kbd>0</kbd><kbd>9</kbd><kbd>8</kbd> <span class="ctrl-desc">음량 증가 / 감소 / 음소거</span></div>
-        <div class="ctrl-row"><kbd>Esc</kbd> <span class="ctrl-desc">종료 / 마우스 해제</span></div>
+        <div class="ctrl-row"><kbd>Esc</kbd> <span class="ctrl-desc">종료 / 메뉴</span></div>
       </div>
     </div>
     <p class="hint">× 또는 Esc를 눌러 닫기</p>
@@ -132,7 +132,7 @@ kbd{display:inline-block;background:#141830;border:1px solid #232a48;border-radi
 <script>
 function toggleControls(){document.getElementById('controls-overlay').classList.toggle('visible')}
 document.addEventListener('keydown',function(e){
-  if(e.key==='F1'&&!document.pointerLockElement){e.preventDefault();toggleControls()}
+  if(e.key==='F1'){e.preventDefault();toggleControls()}
   if(e.key==='Escape'){var o=document.getElementById('controls-overlay');if(o.classList.contains('visible')){o.classList.remove('visible');e.stopPropagation()}}
 });
 function toggleFullscreen(){
@@ -142,12 +142,9 @@ function toggleFullscreen(){
 var prompt=document.getElementById('click-prompt');
 prompt.addEventListener('click',function(){
   document.getElementById('canvas').focus();
-  document.getElementById('canvas').requestPointerLock();
+  prompt.style.display='none';
 });
-document.addEventListener('pointerlockchange',function(){
-  if(document.pointerLockElement){prompt.style.display='none'}
-  else{setTimeout(function(){if(!document.pointerLockElement)prompt.style.display='flex'},200)}
-});
+
 function resizeCanvas(){
   var c=document.getElementById('canvas');
   c.style.width=window.innerWidth+'px';
