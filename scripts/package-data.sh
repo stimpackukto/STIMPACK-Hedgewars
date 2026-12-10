@@ -96,6 +96,8 @@ for f in "$DATA_DIR"/Locale/*.txt; do
     cp "$f" "$ASSETS/Locale/"
 done
 
+cp "$DATA_DIR/Locale/ko.lua" "$ASSETS/Locale/"
+
 echo "Music: $(du -sh "$ASSETS/Music" | cut -f1)"
 echo "Themes: $(du -sh "$ASSETS/Themes" | cut -f1)"
 echo "Voices: $(du -sh "$ASSETS/Sounds/voices" | cut -f1)"
