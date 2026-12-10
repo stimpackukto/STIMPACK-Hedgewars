@@ -2172,6 +2172,10 @@ end;
 
 procedure updateCursorVisibility;
 begin
+{$IFDEF EMSCRIPTEN}
+    SDL_SetRelativeMouseMode(SDL_FALSE);
+    SDL_ShowCursor(SDL_ENABLE);
+{$ELSE}
     if isPaused or isAFK or (GameState = gsConfirm) then
         begin
         if not cMobileDevice then
@@ -2192,6 +2196,7 @@ begin
             SDL_SetRelativeMouseMode(SDL_TRUE);
             end;
         end;
+{$ENDIF}
 end;
 
 procedure updateTouchWidgets(ammoType: TAmmoType);
