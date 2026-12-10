@@ -102,8 +102,8 @@ static void web_mouse_position(int x, int y) {
     double scale = 1.0;
     if (!bShowAmmoMenu && isCursorVisible && cScaleFactor > 0)
         scale = 2.0 / cScaleFactor;
-    CursorPoint.X = (LongInt)((x - cScreenWidth / 2.0) * scale);
-    CursorPoint.Y = (LongInt)(cScreenHeight / 2.0 +
+    CursorPoint.x = (LongInt)((x - cScreenWidth / 2.0) * scale);
+    CursorPoint.y = (LongInt)(cScreenHeight / 2.0 +
                              (cScreenHeight / 2.0 - y) * scale);
     ucursor_resetPositionDelta();
 }
@@ -125,8 +125,7 @@ static void mainloop_frame(void) {
     }
 
     // The browser must never capture or hide the system mouse pointer.
-    if (SDL_GetRelativeMouseMode())
-        SDL_SetRelativeMouseMode(SDL_FALSE);
+    SDL_SetRelativeMouseMode(SDL_FALSE);
     if (SDL_ShowCursor(SDL_QUERY) == SDL_DISABLE)
         SDL_ShowCursor(SDL_ENABLE);
 
