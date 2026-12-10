@@ -35,9 +35,11 @@ int hwengine_RunEngine_internal(void) {
         (char*)"/Data",
         (char*)"--user-prefix",
         (char*)"/Data",
+        (char*)"--locale",
+        (char*)"ko.txt",
         NULL
     };
-    return hwengine_RunEngine(5, argv);
+    return hwengine_RunEngine(7, argv);
 }
 
 // Forward declare the original (in case we ever need it)
