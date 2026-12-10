@@ -258,9 +258,25 @@ game to freeze if one online player minimizes Hedgewars. *)
 
                 SDL_FINGERUP:
                     onTouchUp(event.tfinger.x, event.tfinger.y, event.tfinger.fingerId);
-{$ELSE}
+{$ENDIF}
+{$IFDEF EMSCRIPTEN}
+{$DEFINE HW_MOUSE_EVENTS}
+{$ENDIF}
+{$IFNDEF USE_TOUCH_INTERFACE}
+{$DEFINE HW_MOUSE_EVENTS}
+{$ENDIF}
+{$IFDEF HW_MOUSE_EVENTS}
                 SDL_MOUSEMOTION:
+{$IFDEF EMSCRIPTEN}
+                    if not cMobileDevice then
+                        begin
+                        CursorPoint.X:= event.motion.x - cScreenWidth div 2;
+                        CursorPoint.Y:= cScreenHeight - event.motion.y;
+                        uCursor.resetPositionDelta;
+                        end;
+{$ELSE}
                     ProcessMouseMotion(event.motion.xrel, event.motion.yrel);
+{$ENDIF}
 
                 SDL_MOUSEBUTTONDOWN:
                     if GameState = gsConfirm then
@@ -398,7 +414,11 @@ begin
 
     if not allOK then exit;
 
+{$IFDEF EMSCRIPTEN}
+    SDL_ShowCursor(SDL_ENABLE);
+{$ELSE}
     SDL_ShowCursor(SDL_DISABLE);
+{$ENDIF}
 
 {$IFDEF USE_VIDEO_RECORDING}
     if GameType = gmtRecord then
