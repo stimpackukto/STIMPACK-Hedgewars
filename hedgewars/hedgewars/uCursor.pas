@@ -17,17 +17,25 @@ uses SDLh, uVariables, uTypes;
 
 procedure init;
 begin
+{$IFDEF EMSCRIPTEN}
+    SDL_SetRelativeMouseMode(SDL_FALSE);
+    SDL_ShowCursor(SDL_ENABLE);
+    resetPosition();
+{$ELSE}
     SDL_ShowCursor(SDL_DISABLE);
     resetPosition();
     if not cMobileDevice then
         SDL_SetRelativeMouseMode(SDL_TRUE);
+{$ENDIF}
 end;
 
 procedure resetPosition;
 begin
     if GameType = gmtRecord then
         exit;
+{$IFNDEF EMSCRIPTEN}
     SDL_WarpMouse(cScreenWidth div 2, cScreenHeight div 2);
+{$ENDIF}
     resetPositionDelta();
 end;
 
