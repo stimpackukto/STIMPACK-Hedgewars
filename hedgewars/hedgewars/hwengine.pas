@@ -270,9 +270,16 @@ game to freeze if one online player minimizes Hedgewars. *)
 {$IFDEF EMSCRIPTEN}
                     if not cMobileDevice then
                         begin
-                        CursorPoint.X:= event.motion.x - cScreenWidth div 2;
-                        CursorPoint.Y:= cScreenHeight - event.motion.y;
-                        uCursor.resetPositionDelta;
+                        // Free camera expects motion deltas, not absolute browser coordinates.
+                        // Keep absolute pointing for weapon selection and target placement.
+                        if isCursorVisible or bShowAmmoMenu then
+                            begin
+                            CursorPoint.X:= event.motion.x - cScreenWidth div 2;
+                            CursorPoint.Y:= cScreenHeight - event.motion.y;
+                            uCursor.resetPositionDelta;
+                            end
+                        else
+                            ProcessMouseMotion(event.motion.xrel, event.motion.yrel);
                         end;
 {$ELSE}
                     ProcessMouseMotion(event.motion.xrel, event.motion.yrel);
