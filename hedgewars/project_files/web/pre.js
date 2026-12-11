@@ -518,7 +518,29 @@ Module.preRun.push(function() {
             console.log('[Locale] loaded ' + path + ' (' + buffer.byteLength + ' bytes)');
         });
     });
-    Promise.all([HWEngine.fetchThemeAssets(theme)].concat(localeLoads)).then(function() {
+    // Hats are external assets in the slim web build; mount them before IPC team setup.
+    var hats = ['Viking', 'pirate_hat'];
+    try {
+        var savedTeams = JSON.parse(localStorage.getItem('hw_teams'));
+        if (Array.isArray(savedTeams)) savedTeams.forEach(function(team) {
+            if (team && typeof team.hat === 'string' && /^[a-zA-Z0-9_-]+$/.test(team.hat) && team.hat !== 'NoHat' && hats.indexOf(team.hat) === -1) hats.push(team.hat);
+        });
+    } catch(e) {}
+    var hatLoads = hats.map(function(hat) {
+        var path = 'Graphics/Hats/' + hat + '.png';
+        return fetch(localeBase + '/' + path, {cache: 'no-store'}).then(function(response) {
+            if (!response.ok) throw new Error('Hat asset missing: ' + path + ' HTTP ' + response.status);
+            return response.arrayBuffer();
+        }).then(function(buffer) {
+            if (!buffer.byteLength) throw new Error('Empty hat asset: ' + path);
+            FS.mkdirTree('/Data/Graphics/Hats');
+            FS.writeFile('/Data/' + path, new Uint8Array(buffer));
+            console.log('[Hats] loaded ' + path);
+        }).catch(function(e) {
+            console.error('[Hats]', e);
+        });
+    });
+    Promise.all([HWEngine.fetchThemeAssets(theme)].concat(localeLoads, hatLoads)).then(function() {
         console.log('[Assets] Theme and Korean assets ready');
         Module.removeRunDependency('theme-assets');
     }).catch(function(e) {
