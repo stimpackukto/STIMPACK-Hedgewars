@@ -322,7 +322,12 @@ var HWEngine = {
         var initHealth = scheme ? (scheme.params[2] || 100) : 100;
         var teams = null;
         try { teams = JSON.parse(localStorage.getItem('hw_teams')); } catch(e) {}
-        if (!teams || !teams[0]) teams = [{name:'Red Team',hogs:['Hog A1','Hog A2','Hog A3','Hog A4'],hat:'NoHat'},{name:'Blue Team',hogs:['Hog B1','Hog B2','Hog B3','Hog B4'],hat:'NoHat'}];
+        if (!teams || !teams[0] || !teams[1]) teams = [{name:'Red Team',hogs:['Hog A1','Hog A2','Hog A3','Hog A4'],hat:'Viking'},{name:'Blue Team',hogs:['Hog B1','Hog B2','Hog B3','Hog B4'],hat:'pirate_hat'}];
+        // Upgrade old identical default appearances without changing custom teams.
+        if ((!teams[0].hat || teams[0].hat === 'NoHat') && (!teams[1].hat || teams[1].hat === 'NoHat')) {
+            teams[0].hat = 'Viking';
+            teams[1].hat = 'pirate_hat';
+        }
         this._sendHotseatTeam('x', '4294836740', teams[0].name, teams[0].hogs, initHealth, ammoStr, teams[0].hat);
         this._sendHotseatTeam('x', '4283695297', teams[1].name, teams[1].hogs, initHealth, ammoStr, teams[1].hat);
 
