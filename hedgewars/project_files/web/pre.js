@@ -360,16 +360,17 @@ var HWEngine = {
         console.log('[HW] Starting mission: ' + cfg.script);
         var seed = '{' + Math.random().toString(36).substring(2, 10) + '}';
         this.sendMessage('TL');
-        // One team, 8 hedgehogs (mission script controls actual count)
+        // Match native frontend mission IPC: the Lua script creates actual teams.
         var teamName = cfg.team || 'Player';
-        this.sendMessage('eaddteam 16776960 ' + teamName);
-        for (var i = 0; i < 8; i++) this.sendMessage('ename hog' + (i+1));
-        for (var i = 0; i < 8; i++) this.sendMessage('ehat NoHat');
-        this.sendMessage('eammloadt 9391929422199121032235111001201000000211110101011');
-        this.sendMessage('eammprob 0405040541600655546554464776576666666155510101115');
-        this.sendMessage('eammdelay 0000000000000205500000040007004000000000220000000');
-        this.sendMessage('eammreinf 1311110312111111123114111111111111111211111111111');
-        this.sendMessage('eammstore');
+        this.sendMessage('esetmissteam x 16776960 ' + teamName);
+        this.sendMessage('egrave Statics');
+        this.sendMessage('efort Earth');
+        this.sendMessage('evoicepack Default');
+        this.sendMessage('eflag hedgewars');
+        for (var i = 0; i < 8; i++) {
+            this.sendMessage('eaddmisshh 0 100 Hog ' + (i+1));
+            this.sendMessage('ehat NoHat');
+        }
         this.sendMessage('eseed ' + seed);
         this.sendMessage('escript ' + cfg.script);
     },
@@ -540,12 +541,32 @@ Module.preRun.push(function() {
             console.error('[Hats]', e);
         });
     });
-    Promise.all([HWEngine.fetchThemeAssets(theme)].concat(localeLoads, hatLoads)).then(function() {
+    var missionLoads = [];
+    if (HWEngine.missionConfig) {
+        var mission = HWEngine.missionConfig.script;
+        missionLoads.push(fetch(localeBase + '/mission-assets.json', {cache: 'no-store'}).then(function(r) {
+            if (!r.ok) throw new Error('Mission manifest HTTP ' + r.status);
+            return r.json();
+        }).then(function(manifest) {
+            var files = manifest[mission];
+            if (!Array.isArray(files)) throw new Error('Unknown mission: ' + mission);
+            return Promise.all(files.map(function(path) {
+                return fetch(localeBase + '/' + path.split('/').map(encodeURIComponent).join('/')).then(function(r) {
+                    if (!r.ok) throw new Error('Mission asset missing: ' + path + ' HTTP ' + r.status);
+                    return r.arrayBuffer();
+                }).then(function(buffer) {
+                    FS.mkdirTree('/Data/' + path.substring(0, path.lastIndexOf('/')));
+                    FS.writeFile('/Data/' + path, new Uint8Array(buffer));
+                });
+            }));
+        }).then(function(){ console.log('[Mission] assets ready: ' + mission); }));
+    }
+    Promise.all([HWEngine.fetchThemeAssets(theme)].concat(localeLoads, hatLoads, missionLoads)).then(function() {
         console.log('[Assets] Theme and Korean assets ready');
         Module.removeRunDependency('theme-assets');
     }).catch(function(e) {
         console.error('[Locale] startup asset load failed:', e);
-        if (Module.setStatus) Module.setStatus('한국어 리소스 로딩 실패: ' + e.message);
+        if (Module.setStatus) Module.setStatus('게임 리소스 로딩 실패: ' + e.message);
         // Do not start the engine with an incomplete Korean locale.
     });
 });
