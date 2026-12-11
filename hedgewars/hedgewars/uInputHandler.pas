@@ -193,6 +193,9 @@ var
     Trusted: boolean;
     curBind, s: shortstring;
     readyAborter: boolean;
+{$IFDEF EMSCRIPTEN}
+    aliasCode: LongInt;
+{$ENDIF}
 begin
 if not(tkbd[code] xor KeyDown) then exit;
 tkbd[code]:= KeyDown;
@@ -233,6 +236,25 @@ if(KeyDown and (code = SDLK_w)) then
 if CurrentBinds.indices[code] > 0 then
     begin
     curBind:= CurrentBinds.binds[CurrentBinds.indices[code]];
+
+{$IFDEF EMSCRIPTEN}
+    // Keep a direction active until both its arrow and WASD key are released.
+    case code of
+        SDLK_a: aliasCode:= KeyNameToCode('left');
+        SDLK_d: aliasCode:= KeyNameToCode('right');
+        SDLK_w: aliasCode:= KeyNameToCode('up');
+        SDLK_s: aliasCode:= KeyNameToCode('down');
+        else
+            aliasCode:= -1;
+        end;
+    if code = KeyNameToCode('left') then aliasCode:= SDLK_a
+    else if code = KeyNameToCode('right') then aliasCode:= SDLK_d
+    else if code = KeyNameToCode('up') then aliasCode:= SDLK_w
+    else if code = KeyNameToCode('down') then aliasCode:= SDLK_s;
+    if aliasCode >= 0 then
+        if tkbd[aliasCode] and (CurrentBinds.indices[aliasCode] > 0) then
+            if CurrentBinds.binds[CurrentBinds.indices[aliasCode]] = curBind then exit;
+{$ENDIF}
 
     // Check if the keypress should end the ready phase.
     // Camera movement keys are "safe" since its equivalent to moving the mouse,
@@ -436,6 +458,12 @@ begin
     RegisterBind(DefaultBinds, 'down', '+down');
     RegisterBind(DefaultBinds, 'left', '+left');
     RegisterBind(DefaultBinds, 'right', '+right');
+{$IFDEF EMSCRIPTEN}
+    RegisterBind(DefaultBinds, _S'a', '+left');
+    RegisterBind(DefaultBinds, _S'd', '+right');
+    RegisterBind(DefaultBinds, _S'w', '+up');
+    RegisterBind(DefaultBinds, _S's', '+down');
+{$ENDIF}
     RegisterBind(DefaultBinds, 'left_shift', '+precise');
 
     loadBinds('dbind', cPathz[ptConfig] + '/settings.ini');
