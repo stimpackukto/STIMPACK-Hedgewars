@@ -320,10 +320,10 @@ function showCampaignMissions(c){
 // ── Team editor ──
 var HATS=['NoHat','Santa','Viking','Cowboy','crown','Samurai','WizardHat','pirate_hat','knight','Rambo','Einstein','chef','constructor','angel','Evil','Skull','Zombi','clown','jester','Sniper','Glasses','Sunglasses','cap_blue','cap_red','sm_mario','sm_luigi','sth_Sonic'];
 var _defaultTeams=[
-  {name:'Red Team',hogs:['Hog A1','Hog A2','Hog A3','Hog A4'],hat:'NoHat'},
-  {name:'Blue Team',hogs:['Hog B1','Hog B2','Hog B3','Hog B4'],hat:'NoHat'}
+  {name:'Red Team',hogs:['Hog A1','Hog A2','Hog A3','Hog A4'],hat:'Viking'},
+  {name:'Blue Team',hogs:['Hog B1','Hog B2','Hog B3','Hog B4'],hat:'pirate_hat'}
 ];
-function loadTeams(){try{var t=JSON.parse(localStorage.getItem('hw_teams'));if(t&&t[0]&&t[1])return t}catch(e){}return JSON.parse(JSON.stringify(_defaultTeams))}
+function loadTeams(){try{var t=JSON.parse(localStorage.getItem('hw_teams'));if(t&&t[0]&&t[1]){if((!t[0].hat||t[0].hat==='NoHat')&&(!t[1].hat||t[1].hat==='NoHat')){t[0].hat='Viking';t[1].hat='pirate_hat'}return t}}catch(e){}return JSON.parse(JSON.stringify(_defaultTeams))}
 function saveTeams(teams){localStorage.setItem('hw_teams',JSON.stringify(teams))}
 function toggleTeamEditor(){
   var el=document.getElementById('team-editor');
