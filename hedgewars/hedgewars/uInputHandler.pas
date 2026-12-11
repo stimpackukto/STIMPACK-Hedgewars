@@ -239,18 +239,15 @@ if CurrentBinds.indices[code] > 0 then
 
 {$IFDEF EMSCRIPTEN}
     // Keep a direction active until both its arrow and WASD key are released.
-    case code of
-        SDLK_a: aliasCode:= KeyNameToCode('left');
-        SDLK_d: aliasCode:= KeyNameToCode('right');
-        SDLK_w: aliasCode:= KeyNameToCode('up');
-        SDLK_s: aliasCode:= KeyNameToCode('down');
-        else
-            aliasCode:= -1;
-        end;
-    if code = KeyNameToCode('left') then aliasCode:= SDLK_a
-    else if code = KeyNameToCode('right') then aliasCode:= SDLK_d
-    else if code = KeyNameToCode('up') then aliasCode:= SDLK_w
-    else if code = KeyNameToCode('down') then aliasCode:= SDLK_s;
+    aliasCode:= -1;
+    if code = KeyNameToCode(_S'a') then aliasCode:= KeyNameToCode('left')
+    else if code = KeyNameToCode(_S'd') then aliasCode:= KeyNameToCode('right')
+    else if code = KeyNameToCode(_S'w') then aliasCode:= KeyNameToCode('up')
+    else if code = KeyNameToCode(_S's') then aliasCode:= KeyNameToCode('down');
+    if code = KeyNameToCode('left') then aliasCode:= KeyNameToCode(_S'a')
+    else if code = KeyNameToCode('right') then aliasCode:= KeyNameToCode(_S'd')
+    else if code = KeyNameToCode('up') then aliasCode:= KeyNameToCode(_S'w')
+    else if code = KeyNameToCode('down') then aliasCode:= KeyNameToCode(_S's');
     if aliasCode >= 0 then
         if tkbd[aliasCode] and (CurrentBinds.indices[aliasCode] > 0) then
             if CurrentBinds.binds[CurrentBinds.indices[aliasCode]] = curBind then exit;
