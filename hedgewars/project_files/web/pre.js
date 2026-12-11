@@ -502,14 +502,24 @@ Module.preRun.push(function() {
     var localeBase = window._webwars_assetBase || 'assets';
     var koreanAssets = ['Locale/ko.txt', 'Locale/ko.lua', 'Fonts/wqy-zenhei.ttc'];
     var localeLoads = koreanAssets.map(function(path) {
-        return HWEngine._fetchFileIntoFS(localeBase + '/' + path, '/Data/' + path);
+        return fetch(localeBase + '/' + path, {cache: 'no-store'}).then(function(response) {
+            if (!response.ok) throw new Error('Korean asset missing: ' + path + ' HTTP ' + response.status);
+            return response.arrayBuffer();
+        }).then(function(buffer) {
+            if (!buffer.byteLength) throw new Error('Empty Korean asset: ' + path);
+            var directory = '/Data/' + path.substring(0, path.lastIndexOf('/'));
+            FS.mkdirTree(directory);
+            FS.writeFile('/Data/' + path, new Uint8Array(buffer));
+            console.log('[Locale] loaded ' + path + ' (' + buffer.byteLength + ' bytes)');
+        });
     });
     Promise.all([HWEngine.fetchThemeAssets(theme)].concat(localeLoads)).then(function() {
-        console.log('[Assets] Theme assets ready');
+        console.log('[Assets] Theme and Korean assets ready');
         Module.removeRunDependency('theme-assets');
     }).catch(function(e) {
-        console.error('[Assets] Fetch failed, continuing anyway:', e);
-        Module.removeRunDependency('theme-assets');
+        console.error('[Locale] startup asset load failed:', e);
+        if (Module.setStatus) Module.setStatus('한국어 리소스 로딩 실패: ' + e.message);
+        // Do not start the engine with an incomplete Korean locale.
     });
 });
 
