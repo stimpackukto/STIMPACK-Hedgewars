@@ -437,6 +437,7 @@ begin
     InitKbdKeyTable();
     if not allOK then exit;
 
+    WriteLnToConsole('[Locale] selected: ' + cLanguageFName);
     LoadLocale(cPathz[ptLocale] + '/en.txt');  // Do an initial load with english
     if cLanguageFName <> 'en.txt' then
         begin
@@ -448,6 +449,9 @@ begin
         LoadLocale(cPathz[ptLocale] + '/' + cLanguageFName)
         end
     else cLanguage := 'en';
+{$IFDEF EMSCRIPTEN}
+    WriteLnToConsole('[Locale] loaded language: ' + cLanguage);
+{$ENDIF}
 
     if not allOK then exit;
     WriteLnToConsole(msgGettingConfig);
@@ -715,6 +719,9 @@ begin
     preInitEverything();
 
     GetParams();
+{$IFDEF EMSCRIPTEN}
+    cLanguageFName:= 'ko.txt';
+{$ENDIF}
 
     if GameType = gmtLandPreview then
         GenLandPreview()
