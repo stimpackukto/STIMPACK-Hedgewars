@@ -2802,6 +2802,12 @@ begin
     // init arrays
     Move(cPathzInit, cPathz, sizeof(cPathz));
     Move(FontzInit, Fontz, sizeof(Fontz));
+{$IFDEF EMSCRIPTEN}
+    // Browser builds omit the separate CJK font slots. Use the loaded
+    // Hangul-capable font for all existing font sizes instead.
+    for fi:= Low(THWFont) to High(THWFont) do
+        Fontz[fi].Name:= 'wqy-zenhei.ttc';
+{$ENDIF}
     Move(SpritesDataInit, SpritesData, sizeof(SpritesData));
     Move(AmmozInit, Ammoz, sizeof(Ammoz));
 
